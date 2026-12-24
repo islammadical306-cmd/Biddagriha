@@ -49,7 +49,7 @@ export default function Login() {
   const logo =
     whiteLabel?.enabled && whiteLabel.appIcon
       ? whiteLabel.appIcon
-      : institution?.logoUrl || institution?.logo || null;
+      : institution?.logoUrl || institution?.logo || './icon.png';
 
   const institutionSubtitle = isBn
     ? institution?.addressBn || institution?.address || ''

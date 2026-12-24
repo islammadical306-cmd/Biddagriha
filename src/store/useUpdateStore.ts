@@ -79,7 +79,14 @@ export const useUpdateStore = create<UpdateStore>((set, get) => ({
     }
   },
 
-  openUpdateModal: () => set({ isUpdateModalOpen: true }),
+  openUpdateModal: () => {
+    set({ isUpdateModalOpen: true });
+    const current = get().latestRelease;
+    if (!current || (current.downloadUrl || '').includes('AhammadAnsar')) {
+      set({ latestRelease: null, hasUpdate: false });
+      get().checkUpdates(false);
+    }
+  },
   closeUpdateModal: () => set({ isUpdateModalOpen: false }),
   dismissBanner: () => set({ bannerDismissed: true }),
 

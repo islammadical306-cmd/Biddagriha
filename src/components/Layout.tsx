@@ -117,11 +117,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       ? whiteLabel.appName
       : institution?.nameBn && language === 'bn'
       ? institution.nameBn
-      : institution?.name || 'Biddyagriho';
+      : institution?.name || 'বিদ্যাগৃহ';
   const appIcon =
     whiteLabel?.enabled && whiteLabel.appIcon
       ? whiteLabel.appIcon
-      : institution?.logoUrl || './icon.svg';
+      : institution?.logoUrl || './icon.png';
   const appVersion = packageJson.version;
   const isBn = language === 'bn';
 

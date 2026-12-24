@@ -182,8 +182,8 @@ export default function App() {
   }, [isAuthenticated]);
 
   React.useEffect(() => {
-    const appName = whiteLabel?.enabled && whiteLabel.appName ? whiteLabel.appName : (institution?.nameBn || institution?.name || 'বিদ্যাগৃহ (Biddyagriho)');
-    const appIcon = whiteLabel?.enabled && whiteLabel.appIcon ? whiteLabel.appIcon : (institution?.logoUrl || './icon.svg');
+    const appName = whiteLabel?.enabled && whiteLabel.appName ? whiteLabel.appName : (institution?.nameBn || institution?.name || 'বিদ্যাগৃহ (Biddagriha)');
+    const appIcon = whiteLabel?.enabled && whiteLabel.appIcon ? whiteLabel.appIcon : (institution?.logoUrl || './icon.png');
     
     document.title = appName;
     

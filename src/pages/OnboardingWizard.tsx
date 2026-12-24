@@ -860,7 +860,7 @@ export default function OnboardingWizard() {
   const previewLogo =
     whiteLabel?.enabled && whiteLabel.appIcon
       ? whiteLabel.appIcon
-      : instLogo || null;
+      : instLogo || './icon.png';
 
   const stepsMeta = [
     {

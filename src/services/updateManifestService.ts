@@ -85,14 +85,14 @@ export function validateUpdateManifest(manifest: any): {
     minCompatibleSchemaVersion: minSchema,
     minSupportedAppVersion: manifest.minSupportedAppVersion || MIN_SUPPORTED_APP_VERSION,
     publisher: {
-      name: manifest.publisher?.name || 'Ansar Ahammad',
-      organization: manifest.publisher?.organization || 'SoftDows',
-      website: manifest.publisher?.website || 'https://softdows.com/biddalok',
-      publicKeyId: manifest.publisher?.publicKeyId || 'softdows-release-key-2026'
+      name: manifest.publisher?.name || 'Ruhul Amin',
+      organization: manifest.publisher?.organization || 'Biddagriha',
+      website: manifest.publisher?.website || 'https://github.com/islammadical306-cmd/Biddagriha',
+      publicKeyId: manifest.publisher?.publicKeyId || 'biddagriha-release-key-2026'
     },
     assets: {
       installer: {
-        fileName: installer.fileName || `Biddalok-Setup-${manifest.version}.exe`,
+        fileName: installer.fileName || `Biddagriha-Setup-${manifest.version}.exe`,
         downloadUrl: installer.downloadUrl || '',
         fileSizeBytes: installer.fileSizeBytes || 0,
         sha256: installer.sha256.toLowerCase().trim(),
@@ -102,7 +102,7 @@ export function validateUpdateManifest(manifest: any): {
         arch: 'x64'
       },
       portable: manifest.assets.portable ? {
-        fileName: manifest.assets.portable.fileName || `Biddalok-Portable-${manifest.version}.exe`,
+        fileName: manifest.assets.portable.fileName || `Biddagriha-Portable-${manifest.version}.exe`,
         downloadUrl: manifest.assets.portable.downloadUrl || '',
         fileSizeBytes: manifest.assets.portable.fileSizeBytes || 0,
         sha256: (manifest.assets.portable.sha256 || '').toLowerCase().trim(),

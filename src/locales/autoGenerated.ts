@@ -2878,7 +2878,7 @@ export const BN_DICT: Record<string, string> = {
   "run_preflight_check": "প্রাক-যাচাই শুরু করুন",
   "verify_downloaded_installer_sh": "ডাউনলোডকৃত ইন্সটলারের SHA-256 হ্যাশ যাচাই",
   "select_your_downloaded_install": "অফিসিয়াল রিলিজ পেজ থেকে প্রাপ্ত ইন্সটলার ফাইলটি নির্বাচন করে নিশ্চিত হোন এটি অবিকৃত ও নিরাপদ।",
-  "select_downloaded_installer_ex": "ক্লিক করে ডাউনলোডকৃত Biddalok-Setup.exe সিলেক্ট করুন",
+  "select_downloaded_installer_ex": "ক্লিক করে ডাউনলোডকৃত Biddagriha-Setup.exe সিলেক্ট করুন",
   "computing_sha_256_checksum": "ফাইলের ক্রিপ্টোগ্রাফিক SHA-256 গণনা করা হচ্ছে...",
   "file_verified_genuine": "ইন্সটলার ফাইলটি ১০০% খাঁটি ও নিরাপদ (Verified Genuine)",
   "checksum_matches_official_rele": "ফাইলের হ্যাশ প্রত্যাশিত অফিসিয়াল রিলিজের সাথে হুবহু মিলেছে।",

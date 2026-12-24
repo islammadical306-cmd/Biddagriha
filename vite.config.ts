@@ -14,9 +14,9 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'icon.png', 'icon.ico', 'fonts/**/*.woff2', 'fonts/**/*.ttf'],
         manifest: {
-          name: 'Biddalok',
-          short_name: 'Biddalok',
-          description: 'Biddalok by SoftDows - School & Institution Management',
+          name: 'বিদ্যাগৃহ (Biddagriha)',
+          short_name: 'বিদ্যাগৃহ',
+          description: 'বিদ্যাগৃহ (Biddagriha) — School & Institution Management',
           theme_color: '#ffffff',
           icons: [
             {
