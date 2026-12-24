@@ -104,7 +104,7 @@ function startStaticServer() {
   });
 }
 
-async function waitForDevTools(port, timeoutMs = 15000) {
+async function waitForDevTools(port, timeoutMs = 30000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     try {
@@ -216,8 +216,11 @@ async function run() {
       '--headless=new',
       '--disable-gpu',
       '--no-sandbox',
+      '--no-first-run',
+      '--no-default-browser-check',
       '--disable-dev-shm-usage',
       '--disable-extensions',
+      '--remote-allow-origins=*',
       '--window-size=1440,900',
       `--remote-debugging-port=${debugPort}`,
       `--user-data-dir=${userDataDir}`,
