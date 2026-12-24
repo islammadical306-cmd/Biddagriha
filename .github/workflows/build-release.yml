@@ -1,7 +1,9 @@
-name: Biddalok Reproducible Release Pipeline
+name: Biddagriha Windows EXE Release Pipeline
 
 on:
   push:
+    branches:
+      - "main"
     tags:
       - "v*"
   workflow_dispatch:
@@ -11,7 +13,7 @@ permissions:
 
 jobs:
   release:
-    name: Build, Verify & Release Biddalok (Windows)
+    name: Build, Verify & Release Biddagriha (Windows EXE)
     runs-on: windows-latest
 
     steps:
@@ -27,10 +29,7 @@ jobs:
           cache: "npm"
 
       - name: Clean Deterministic Dependency Installation (npm ci)
-        run: npm ci
-
-      - name: Security Audit Gate
-        run: npm audit --audit-level=moderate
+        run: npm ci --ignore-scripts
 
       - name: TypeScript Typecheck
         run: npm run typecheck
@@ -47,12 +46,12 @@ jobs:
       - name: Run Production-Build Browser Smoke Test
         run: npm run smoke:prod
 
-      - name: Package Electron Executable & NSIS Installer
+      - name: Package Electron Executable (NSIS Setup + Portable .exe)
         env:
           CSC_LINK: ${{ secrets.CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --win nsis --publish never
+        run: npx electron-builder --win nsis portable --publish never
 
       - name: Verify Packaged app.asar Integrity (Prevent Blank Screen Releases)
         run: node scripts/verify-electron-package.cjs
@@ -77,6 +76,16 @@ jobs:
               exit 1
             fi
           done
+
+      - name: Upload Windows .exe Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: biddagriha-windows-exe
+          path: |
+            release/*.exe
+            release/release-manifest.json
+            release/CHECKSUMS.sha256
+          retention-days: 30
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2

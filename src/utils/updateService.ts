@@ -34,9 +34,9 @@ export interface UpdateCheckResult {
   error?: string;
 }
 
-// Official GitHub Repository for Biddalok releases
-export const GITHUB_REPO_OWNER = 'AhammadAnsar';
-export const GITHUB_REPO_NAME = 'Biddalok';
+// Official GitHub Repository for Biddagriha releases
+export const GITHUB_REPO_OWNER = 'islammadical306-cmd';
+export const GITHUB_REPO_NAME = 'Biddagriha';
 export const GITHUB_REPO_URL = `https://github.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}`;
 export const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/releases/latest`;
 
@@ -85,7 +85,7 @@ export async function checkForAppUpdates(): Promise<UpdateCheckResult> {
 
     let parsedManifest: SignedUpdateManifest | null = null;
     let downloadUrl = data.html_url;
-    let assetName = `Biddalok-Setup-${remoteVersion}.exe`;
+    let assetName = `Biddagriha-Setup-${remoteVersion}.exe`;
     let fileSizeBytes = 0;
     let sha256 = '';
     let signature = '';

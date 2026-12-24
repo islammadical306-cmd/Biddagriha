@@ -38,7 +38,7 @@ function showStartupErrorScreen(win, title, detail) {
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <title>Biddalok Startup Recovery</title>
+  <title>বিদ্যাগৃহ (Biddagriha) Startup Recovery</title>
   <style>
     body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background:#0f172a; color:#f8fafc; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; box-sizing:border-box; }
     .card { max-width:560px; width:100%; background:#1e293b; border:1px solid #334155; border-radius:16px; padding:28px; box-shadow:0 20px 45px rgba(0,0,0,0.45); }
@@ -50,7 +50,7 @@ function showStartupErrorScreen(win, title, detail) {
 </head>
 <body>
   <div class="card">
-    <h1>বিদ্যালোক লোড করা যায়নি (Application Load Error)</h1>
+    <h1>বিদ্যাগৃহ লোড করা যায়নি (Application Load Error)</h1>
     <p>সফটওয়্যারের অ্যাপ্লিকেশন ফাইল লোড করতে সমস্যা হয়েছে। আপনার প্রাতিষ্ঠানিক ডাটাবেজ সম্পূর্ণ নিরাপদ আছে।</p>
     <p><strong>${escapeHtml(title)}</strong></p>
     <pre>${escapeHtml(detail)}</pre>
@@ -144,7 +144,7 @@ function createWindow() {
     height: 860,
     minWidth: 1024,
     minHeight: 680,
-    title: 'Biddalok by SoftDows',
+    title: 'বিদ্যাগৃহ (Biddagriha)',
     icon: fs.existsSync(iconPath) ? iconPath : undefined,
     show: false, // Don't show until ready (prevents white flash)
     backgroundColor: '#0f172a',
@@ -222,10 +222,10 @@ function createWindow() {
     }
   });
 
-  // Ensure window title remains Biddalok by SoftDows
+  // Ensure window title remains বিদ্যাগৃহ (Biddagriha)
   mainWindow.on('page-title-updated', (e) => {
     e.preventDefault();
-    mainWindow.setTitle('Biddalok by SoftDows');
+    mainWindow.setTitle('বিদ্যাগৃহ (Biddagriha)');
   });
 
   const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
@@ -327,7 +327,7 @@ function createWindow() {
       label: 'Help',
       submenu: [
         {
-          label: 'About Biddalok by SoftDows',
+          label: 'About Biddagriha (বিদ্যাগৃহ)',
           click: () => {
             const { dialog } = require('electron');
             let version = app.getVersion();
@@ -337,9 +337,9 @@ function createWindow() {
             } catch (e) {}
             dialog.showMessageBox(mainWindow, {
               type: 'info',
-              title: 'বিদ্যালোক (Biddalok) by SoftDows',
-              message: 'বিদ্যালোক (Biddalok) - School & Institution Management System',
-              detail: `Developed by:\nAnsar Ahammad\nFounder, SoftDows\n\nMobile: 01813011052\nEmail: ahammadansar75@gmail.com\nWebsite: https://softdows.com/biddalok\n\nVersion: v${version} (Offline-First Official Release)\nCanonical Name: বিদ্যালোক`
+              title: 'বিদ্যাগৃহ (Biddagriha)',
+              message: 'বিদ্যাগৃহ (Biddagriha) - School & Institution Management System',
+              detail: `Contact & Support:\nরুহুল আমিন (Ruhul Amin)\nMobile & WhatsApp: 01719565306\nRepository: https://github.com/islammadical306-cmd/Biddagriha\n\nVersion: v${version} (Offline-First Official Release)\nCanonical Name: বিদ্যাগৃহ`
             });
           }
         }

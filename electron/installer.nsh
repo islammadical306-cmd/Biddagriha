@@ -7,7 +7,7 @@
 !include "LogicLib.nsh"
 
 !macro customHeader
-  !define MUI_FINISHPAGE_RUN_TEXT "বিদ্যালোক এখনই ওপেন করুন (Launch Biddalok)"
+  !define MUI_FINISHPAGE_RUN_TEXT "বিদ্যাগৃহ এখনই ওপেন করুন (Launch Biddagriha)"
   ShowInstDetails show
 !macroend
 
@@ -36,7 +36,7 @@
   ${If} $1 == "1"
     ; Prompt user with clear Upgrade / Keep Data confirmation
     MessageBox MB_YESNOCANCEL|MB_ICONQUESTION \
-      "এই কম্পিউটারে ইতোমধ্যে 'বিদ্যালোক' সফটওয়্যার বা প্রাতিষ্ঠানিক ডাটাবেজ পাওয়া গেছে।$\n(Existing Biddalok installation or database detected)$\n$\nপূর্বের সকল ডাটা অক্ষত রেখে নতুন সংস্করণে আপগ্রেড করতে চান?$\n$\n• [Yes / হ্যাঁ]    : পূর্বের ডাটাবেজ অক্ষত রেখে নিরাপদ আপগ্রেড (Upgrade / Keep Data)।$\n• [No / না]       : ডাটাবেজ মুছে একদম ফ্রেশ ইন্সটলেশন অপশন (Fresh Install)।$\n• [Cancel / বাতিল] : ইন্সটলেশন প্রক্রিয়া বন্ধ করুন।" \
+      "এই কম্পিউটারে ইতোমধ্যে 'বিদ্যাগৃহ' সফটওয়্যার বা প্রাতিষ্ঠানিক ডাটাবেজ পাওয়া গেছে।$\n(Existing Biddagriha / legacy installation or database detected)$\n$\nপূর্বের সকল ডাটা অক্ষত রেখে নতুন সংস্করণে আপগ্রেড করতে চান?$\n$\n• [Yes / হ্যাঁ]    : পূর্বের ডাটাবেজ অক্ষত রেখে নিরাপদ আপগ্রেড (Upgrade / Keep Data)।$\n• [No / না]       : ডাটাবেজ মুছে একদম ফ্রেশ ইন্সটলেশন অপশন (Fresh Install)।$\n• [Cancel / বাতিল] : ইন্সটলেশন প্রক্রিয়া বন্ধ করুন।" \
       /SD IDYES IDYES keep_data_upgrade IDNO prompt_fresh_wipe
 
     Quit
@@ -77,7 +77,7 @@
 
 !macro customInstall
   DetailPrint "---------------------------------------------------------"
-  DetailPrint "বিদ্যালোক (Biddalok) কোর সিস্টেম ও লাইব্রেরি প্রস্তুত করা হচ্ছে..."
+  DetailPrint "বিদ্যাগৃহ (Biddagriha) কোর সিস্টেম ও লাইব্রেরি প্রস্তুত করা হচ্ছে..."
   DetailPrint "অফলাইন হাই-পারফরম্যান্স ডাটাবেজ ইঞ্জিন সক্রিয় করা হচ্ছে..."
   DetailPrint "বাংলা ও ইংরেজি ফন্ট এবং ডিজাইন ফ্রেমওয়ার্ক প্রস্তুত..."
   DetailPrint "ডেস্কটপ ও স্টার্ট মেনু শর্টকাট তৈরি করা হচ্ছে..."
@@ -87,11 +87,11 @@
   ReadRegStr $2 HKCU "Software\Biddalok by SoftDows" "InstallType"
   ${If} $2 == "UPGRADE_PRESERVE_DATA"
     MessageBox MB_OK|MB_ICONINFORMATION \
-      "অভিনন্দন! আপনার পূর্বের সকল প্রাতিষ্ঠানিক তথ্য অক্ষত রেখে বিদ্যালোক সফলভাবে আপগ্রেড হয়েছে।" \
+      "অভিনন্দন! আপনার পূর্বের সকল প্রাতিষ্ঠানিক তথ্য অক্ষত রেখে বিদ্যাগৃহ সফলভাবে আপগ্রেড হয়েছে।" \
       /SD IDOK
   ${Else}
     MessageBox MB_OK|MB_ICONINFORMATION \
-      "মাশাআল্লাহ! আপনার কম্পিউটারে ‘বিদ্যালোক’ সফলভাবে ইন্সটল হয়েছে। এখনই ব্যবহার শুরু করতে ওপেন বাটনে ক্লিক করুন।" \
+      "মাশাআল্লাহ! আপনার কম্পিউটারে ‘বিদ্যাগৃহ’ সফলভাবে ইন্সটল হয়েছে। এখনই ব্যবহার শুরু করতে ওপেন বাটনে ক্লিক করুন।" \
       /SD IDOK
   ${EndIf}
 !macroend
@@ -99,7 +99,7 @@
 !macro customUnInstall
   ; Uninstaller DEFAULTS to preserving user database
   MessageBox MB_YESNO|MB_ICONQUESTION \
-    "বিদ্যালোক আনইনস্টল প্রক্রিয়া শুরু হচ্ছে।$\n$\nআপনার বিদ্যালয়ের প্রাতিষ্ঠানিক ডাটাবেজ ও শিক্ষার্থী তথ্যসমূহ এই পিসিতে সংরক্ষিত রাখা হবে (Default / Recommended)।$\n$\nআপনি কি ডাটাবেজ অক্ষত রেখে শুধু অ্যাপ্লিকেশনটি সরাতে চান?$\n$\n• [Yes / হ্যাঁ] : ডাটাবেজ ও সেটিংস অক্ষত থাকবে (ভবিষ্যতে পুনরায় ব্যবহারের জন্য)।$\n$\n• [No / না]    : সকল প্রাতিষ্ঠানিক ডাটা চিরতরে মুছে ফেলার অপশন।" \
+    "বিদ্যাগৃহ আনইনস্টল প্রক্রিয়া শুরু হচ্ছে।$\n$\nআপনার বিদ্যালয়ের প্রাতিষ্ঠানিক ডাটাবেজ ও শিক্ষার্থী তথ্যসমূহ এই পিসিতে সংরক্ষিত রাখা হবে (Default / Recommended)।$\n$\nআপনি কি ডাটাবেজ অক্ষত রেখে শুধু অ্যাপ্লিকেশনটি সরাতে চান?$\n$\n• [Yes / হ্যাঁ] : ডাটাবেজ ও সেটিংস অক্ষত থাকবে (ভবিষ্যতে পুনরায় ব্যবহারের জন্য)।$\n$\n• [No / না]    : সকল প্রাতিষ্ঠানিক ডাটা চিরতরে মুছে ফেলার অপশন।" \
     /SD IDYES IDYES preserve_user_data IDNO confirm_data_destruction
 
   preserve_user_data:

@@ -65,30 +65,49 @@ fs.writeFileSync(path.join(distDir, 'CHECKSUMS.sha256'), checksumsText, 'utf8');
 console.log('✓ Generated release/CHECKSUMS.sha256');
 
 // 3. Generate Update Manifest (release-manifest.json)
-const installerFileName = `Biddalok by SoftDows Setup ${pkg.version}.exe`; // electron-builder default for win nsis is `${productName} Setup ${version}.exe`
+const candidateInstallerNames = [
+  `Biddagriha-Setup-${pkg.version}.exe`,
+  `Biddagriha Setup ${pkg.version}.exe`,
+  `Biddalok by SoftDows Setup ${pkg.version}.exe`,
+  `${pkg.name} Setup ${pkg.version}.exe`,
+  `${pkg.name}-${pkg.version}-Setup.exe`,
+];
 
-let installerPath = path.join(distDir, installerFileName);
-if (!fs.existsSync(installerPath)) {
-  installerPath = path.join(distDir, `${pkg.name} Setup ${pkg.version}.exe`); // Fallback 1
-}
-if (!fs.existsSync(installerPath)) {
-  installerPath = path.join(distDir, `${pkg.name}-${pkg.version}-Setup.exe`); // Fallback 2
-}
+let installerPath = candidateInstallerNames
+  .map((name) => path.join(distDir, name))
+  .find((p) => fs.existsSync(p));
 
-let actualInstallerName = path.basename(installerPath);
-
-if (!fs.existsSync(installerPath)) {
-  // If exact name is not known, just find any .exe in the release directory
+if (!installerPath) {
   const files = fs.readdirSync(distDir);
-  const exeFile = files.find(f => f.endsWith('.exe') && f.includes('Setup'));
+  const exeFile =
+    files.find((f) => f.endsWith('.exe') && /setup/i.test(f)) ||
+    files.find((f) => f.endsWith('.exe') && !/portable/i.test(f));
   if (exeFile) {
     installerPath = path.join(distDir, exeFile);
-    actualInstallerName = exeFile;
   } else {
     console.error('FATAL: Installer .exe not found in ' + distDir + '! Generate release metadata only after the actual installer exists.');
     process.exit(1);
   }
 }
+
+const actualInstallerName = path.basename(installerPath);
+
+const portableCandidate = fs
+  .readdirSync(distDir)
+  .find((f) => f.endsWith('.exe') && /portable/i.test(f));
+const portablePath = portableCandidate ? path.join(distDir, portableCandidate) : null;
+const portableSha256 =
+  portablePath && checksums[portableCandidate]
+    ? checksums[portableCandidate].sha256
+    : portablePath
+    ? computeFileSha256(portablePath)
+    : '';
+const portableSize =
+  portablePath && checksums[portableCandidate]
+    ? checksums[portableCandidate].size
+    : portablePath
+    ? fs.statSync(portablePath).size
+    : 0;
 
 const installerSha256 = checksums[actualInstallerName] ? checksums[actualInstallerName].sha256 : computeFileSha256(installerPath);
 const installerSize = checksums[actualInstallerName] ? checksums[actualInstallerName].size : fs.statSync(installerPath).size;
@@ -102,31 +121,46 @@ const manifest = {
   minCompatibleSchemaVersion: 4,
   minSupportedAppVersion: '1.0.0',
   publisher: {
-    name: 'Ansar Ahammad',
-    organization: 'SoftDows',
-    website: 'https://softdows.com/biddalok',
-    publicKeyId: 'softdows-release-2026'
+    name: 'Ruhul Amin',
+    organization: 'Biddagriha',
+    website: 'https://github.com/islammadical306-cmd/Biddagriha',
+    publicKeyId: 'biddagriha-release-2026'
   },
   assets: {
     installer: {
       fileName: actualInstallerName,
-      downloadUrl: `https://github.com/AhammadAnsar/Biddalok/releases/download/v${pkg.version}/${encodeURIComponent(actualInstallerName)}`,
+      downloadUrl: `https://github.com/islammadical306-cmd/Biddagriha/releases/download/v${pkg.version}/${encodeURIComponent(actualInstallerName)}`,
       fileSizeBytes: installerSize,
       sha256: installerSha256,
       signature: process.env.BIDDALOK_SIGNATURE || 'UNSIGNED_COMMUNITY_BUILD',
       codeSigned: isCodeSigned,
-      publisher: 'SoftDows (Developed by Ansar Ahammad)',
+      publisher: 'Ruhul Amin (Biddagriha)',
       os: 'win32',
       arch: 'x64'
-    }
+    },
+    ...(portableCandidate
+      ? {
+          portable: {
+            fileName: portableCandidate,
+            downloadUrl: `https://github.com/islammadical306-cmd/Biddagriha/releases/download/v${pkg.version}/${encodeURIComponent(portableCandidate)}`,
+            fileSizeBytes: portableSize,
+            sha256: portableSha256,
+            signature: process.env.BIDDALOK_SIGNATURE || 'UNSIGNED_COMMUNITY_BUILD',
+            codeSigned: isCodeSigned,
+            publisher: 'Ruhul Amin (Biddagriha)',
+            os: 'win32',
+            arch: 'x64'
+          }
+        }
+      : {})
   },
   changelog: {
     bn: isCodeSigned
-      ? `বিদ্যালোক সংস্করণ v${pkg.version} রিলিজ নোট:\n• সম্পূর্ণ রোলব্যাক-সেফ আপগ্রেড ও আনইনস্টলার ব্যবস্থা\n• ডিজিটাল কোড-সাইনড উইন্ডোজ ইনস্টলার ও SHA-256 চেকসাম\n• প্রাক-আপডেট রাইট ফ্লাশ ও স্বয়ংক্রিয় ডাটাবেজ ব্যাকআপ\n• আনইনস্টলেশন মোডে প্রাতিষ্ঠানিক ডাটাবেজ ডিফল্ট সংরক্ষণ`
-      : `বিদ্যালোক সংস্করণ v${pkg.version} রিলিজ নোট:\n• সম্পূর্ণ রোলব্যাক-সেফ আপগ্রেড ও আনইনস্টলার ব্যবস্থা\n• SHA-256 চেকসাম যাচাইকৃত উইন্ডোজ ইনস্টলার (বর্তমানে আনসাইনড — Authenticode সার্টিফিকেট নেই)\n• প্রাক-আপডেট রাইট ফ্লাশ ও নিরাপদ ডাটাবেজ ব্যাকআপ\n• আনইনস্টলেশন মোডে প্রাতিষ্ঠানিক ডাটাবেজ ডিফল্ট সংরক্ষণ`,
+      ? `বিদ্যাগৃহ সংস্করণ v${pkg.version} রিলিজ নোট:\n• সম্পূর্ণ রোলব্যাক-সেফ আপগ্রেড ও আনইনস্টলার ব্যবস্থা\n• ডিজিটাল কোড-সাইনড উইন্ডোজ ইনস্টলার ও SHA-256 চেকসাম\n• প্রাক-আপডেট রাইট ফ্লাশ ও স্বয়ংক্রিয় ডাটাবেজ ব্যাকআপ\n• আনইনস্টলেশন মোডে প্রাতিষ্ঠানিক ডাটাবেজ ডিফল্ট সংরক্ষণ`
+      : `বিদ্যাগৃহ সংস্করণ v${pkg.version} রিলিজ নোট:\n• সম্পূর্ণ রোলব্যাক-সেফ আপগ্রেড ও আনইনস্টলার ব্যবস্থা\n• SHA-256 চেকসাম যাচাইকৃত উইন্ডোজ ইনস্টলার (বর্তমানে আনসাইনড — Authenticode সার্টিফিকেট নেই)\n• প্রাক-আপডেট রাইট ফ্লাশ ও নিরাপদ ডাটাবেজ ব্যাকআপ\n• আনইনস্টলেশন মোডে প্রাতিষ্ঠানিক ডাটাবেজ ডিফল্ট সংরক্ষণ`,
     en: isCodeSigned
-      ? `Biddalok Release v${pkg.version}:\n• Rollback-safe upgrade and uninstaller architecture\n• Authenticode-signed Windows installer with SHA-256 checksums\n• Preflight write flush & verified backup safety snapshot\n• Institutional user data preserved by default on uninstall`
-      : `Biddalok Release v${pkg.version}:\n• Rollback-safe upgrade and uninstaller architecture\n• SHA-256 verified Windows installer (UNSIGNED community build — no Authenticode code-signing certificate configured)\n• Preflight write flush & password-protected backup safety snapshot\n• Institutional user data preserved by default on uninstall`
+      ? `Biddagriha Release v${pkg.version}:\n• Rollback-safe upgrade and uninstaller architecture\n• Authenticode-signed Windows installer with SHA-256 checksums\n• Preflight write flush & verified backup safety snapshot\n• Institutional user data preserved by default on uninstall`
+      : `Biddagriha Release v${pkg.version}:\n• Rollback-safe upgrade and uninstaller architecture\n• SHA-256 verified Windows installer (UNSIGNED community build — no Authenticode code-signing certificate configured)\n• Preflight write flush & password-protected backup safety snapshot\n• Institutional user data preserved by default on uninstall`
   },
   manifestSignature: process.env.BIDDALOK_MANIFEST_SIG || 'UNSIGNED_MANIFEST',
   isDevelopmentUnsigned: !isCodeSigned
@@ -184,8 +218,8 @@ console.log('✓ Generated release/SBOM.json');
 // 5. Generate Build Provenance (BUILD_PROVENANCE.json)
 const provenance = {
   application: {
-    canonicalName: 'বিদ্যালোক',
-    canonicalNameEn: 'Biddalok',
+    canonicalName: 'বিদ্যাগৃহ',
+    canonicalNameEn: 'Biddagriha',
     technicalName: pkg.name,
     version: pkg.version,
     appId: 'com.softdows.biddalok'

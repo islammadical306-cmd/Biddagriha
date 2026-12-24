@@ -134,7 +134,7 @@ export const UniversalUpdateModal: React.FC<UniversalUpdateModalProps> = ({
                   <span>{isBn ? BN_DICT['official_release_verification'] : EN_DICT['official_release_verification']}</span>
                 </div>
                 <h2 id="update-modal-title" className="text-xl sm:text-2xl font-black text-white">
-                  {isBn ? BN_DICT['biddalok_release_update_center'] : EN_DICT['biddalok_release_update_center']}
+                  {isBn ? 'বিদ্যাগৃহ রিলিজ ও ডেস্কটপ ডাউনলোড' : 'Biddagriha Release & Desktop Center'}
                 </h2>
               </div>
             </div>
@@ -329,6 +329,42 @@ export const UniversalUpdateModal: React.FC<UniversalUpdateModalProps> = ({
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>{isBn ? BN_DICT['check_again'] : EN_DICT['check_again']}</span>
                     </button>
+
+                    {/* Direct Windows Desktop (.exe) Download & Online Builder Links */}
+                    <div className="w-full mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 text-left bg-white dark:bg-slate-950 rounded-xl p-3.5 border space-y-2.5">
+                      <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                        {isBn
+                          ? 'উইন্ডোজ ডেস্কটপ ভার্সন (.exe) ডাউনলোড ও অনলাইন বিল্ড'
+                          : 'Windows Desktop (.exe) Download & Online Builder'}
+                      </div>
+                      <p className="text-[11px] text-slate-500">
+                        {isBn
+                          ? `রিপোজিটরি: ${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME} — GitHub Releases অথবা GitHub Actions থেকে সরাসরি Biddagriha-Setup-${currentVersion || APP_VERSION}.exe ও পোর্টেবল ফাইল ডাউনলোড করুন।`
+                          : `Download Biddagriha-Setup-${currentVersion || APP_VERSION}.exe directly from GitHub Releases or Actions artifacts.`}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <a
+                          href={`https://github.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/releases/latest`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>{isBn ? 'উইন্ডোজ .exe রিলিজ ডাউনলোড' : 'Download Windows .exe'}</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                        <a
+                          href={`https://github.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/actions/workflows/build-release.yml`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-bold"
+                        >
+                          <RefreshCw className="w-3.5 h-3.5" />
+                          <span>{isBn ? 'অনলাইন GitHub .exe বিল্ড দেখুন' : 'View Online .exe Builds'}</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
