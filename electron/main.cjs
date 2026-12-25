@@ -128,16 +128,15 @@ if (!gotTheLock) {
 
 function createWindow() {
   // Resolve high-resolution brand icon safely (ICO preferred on Windows, PNG on cross-platform)
-  let iconPath = path.join(__dirname, '../build/icon.ico');
-  if (!fs.existsSync(iconPath)) {
-    iconPath = path.join(__dirname, '../public/icon.ico');
-  }
-  if (!fs.existsSync(iconPath)) {
-    iconPath = path.join(__dirname, '../public/icon.png');
-  }
-  if (!fs.existsSync(iconPath)) {
-    iconPath = path.join(__dirname, 'icon.png');
-  }
+  const iconCandidates = [
+    path.join(__dirname, '../build/icon.ico'),
+    path.join(__dirname, '../public/biddagriha.ico'),
+    path.join(__dirname, '../public/icon.ico'),
+    path.join(__dirname, '../public/biddagriha-logo.png'),
+    path.join(__dirname, '../build/icon.png'),
+    path.join(__dirname, 'icon.png'),
+  ];
+  const iconPath = iconCandidates.find((p) => fs.existsSync(p));
   
   mainWindow = new BrowserWindow({
     width: 1366,
@@ -145,7 +144,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 680,
     title: 'বিদ্যাগৃহ (Biddagriha)',
-    icon: fs.existsSync(iconPath) ? iconPath : undefined,
+    icon: iconPath,
     show: false, // Don't show until ready (prevents white flash)
     backgroundColor: '#0f172a',
     webPreferences: {

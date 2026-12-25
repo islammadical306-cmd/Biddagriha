@@ -37,11 +37,13 @@ async function generateIcons() {
 
     if (size === 512) {
       fs.writeFileSync(path.join(publicDir, 'icon.png'), pngBuffer);
+      fs.writeFileSync(path.join(publicDir, 'biddagriha-logo.png'), pngBuffer);
       fs.writeFileSync(path.join(buildDir, 'icon.png'), pngBuffer);
       fs.writeFileSync(path.join(electronDir, 'icon.png'), pngBuffer);
     }
     if (size === 256) {
       fs.writeFileSync(path.join(publicDir, 'icon-256.png'), pngBuffer);
+      fs.writeFileSync(path.join(publicDir, 'biddagriha-256.png'), pngBuffer);
     }
 
     if (icoSizes.includes(size)) {
@@ -55,6 +57,7 @@ async function generateIcons() {
   try {
     const icoBuffer = await pngToIco(tempIcoPaths);
     fs.writeFileSync(path.join(publicDir, 'icon.ico'), icoBuffer);
+    fs.writeFileSync(path.join(publicDir, 'biddagriha.ico'), icoBuffer);
     fs.writeFileSync(path.join(buildDir, 'icon.ico'), icoBuffer);
     fs.writeFileSync(path.join(electronDir, 'icon.ico'), icoBuffer);
     console.log('Windows ICO (256, 48, 32, 16) and PNG files successfully generated!');
