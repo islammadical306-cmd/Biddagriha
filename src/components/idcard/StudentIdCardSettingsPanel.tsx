@@ -437,6 +437,20 @@ export const StudentIdCardSettingsPanel: React.FC<StudentIdCardSettingsPanelProp
 
               <div className="space-y-1.5 pt-2 border-t border-slate-100">
                 <div className="flex justify-between text-slate-600 text-[11px] font-bold">
+                  <span>{isBn ? 'প্রতিষ্ঠানের নাম উপর-নিচ পজিশন' : 'Institute Name Top Offset'}</span>
+                  <span className="font-mono text-emerald-700">{settings.headerTopPadding ?? 0} px</span>
+                </div>
+                <input
+                  type="range"
+                  min={-4} max={14} step={0.5}
+                  value={settings.headerTopPadding ?? 0}
+                  onChange={(e) => handleUpdate('headerTopPadding', parseFloat(e.target.value))}
+                  className="w-full accent-emerald-600 cursor-pointer"
+                />
+              </div>
+
+              <div className="space-y-1.5 pt-2 border-t border-slate-100">
+                <div className="flex justify-between text-slate-600 text-[11px] font-bold">
                   <span>{isBn ? BN_DICT['id_label_box_top_margin'] : EN_DICT['id_label_box_top_margin']}</span>
                   <span className="font-mono text-emerald-700">{settings.idCardLabelMarginTop || 1} px</span>
                 </div>

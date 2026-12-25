@@ -545,7 +545,7 @@ export const Format1StudentCard: React.FC<Format1StudentCardProps> = ({
         <div 
           className="relative w-full shrink-0 flex flex-col items-center px-2 z-10 text-center"
           style={{ 
-            paddingTop: `${(settings.headerTopPadding !== undefined ? settings.headerTopPadding : 0) + 4}px`,
+            paddingTop: `${(settings.headerTopPadding !== undefined ? settings.headerTopPadding : 0) + 9}px`,
             paddingBottom: '2px'
           }}
         >

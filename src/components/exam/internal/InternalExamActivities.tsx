@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   Bookmark,
   Calendar,
+  ClipboardList,
   Clock,
   Download,
   FileCheck2,
@@ -25,6 +26,7 @@ import { generateId } from '../../../utils/generateId';
 import { exportInstitutionalTablePdf } from '../../../utils/institutionalPrintPdf';
 import { toast } from '../../../utils/toast';
 import { InternalExamineeAttendance } from './InternalExamineeAttendance';
+import { QuestionPaperAndOmrBuilder } from './QuestionPaperAndOmrBuilder';
 
 interface InternalExamActivitiesProps {
   selectedSession: string;
@@ -35,6 +37,7 @@ type ActivityId =
   | 'none'
   | 'examinee-attendance'
   | 'routine'
+  | 'question-omr'
   | 'admit-card'
   | 'hall-setup'
   | 'desk-label'
@@ -406,6 +409,17 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
       badge: isBn ? 'সময়সূচি' : 'Schedule',
     },
     {
+      id: 'question-omr' as ActivityId,
+      nameBn: 'প্রশ্নপত্র ও OMR শীট',
+      nameEn: 'Question & OMR Sheet',
+      descBn: 'কারিকুলাম অনুযায়ী সৃজনশীল/লিখিত, MCQ প্রশ্নপত্র ও OMR শীট তৈরি ও প্রিন্ট',
+      icon: ClipboardList,
+      accent: 'from-teal-500 to-emerald-600',
+      badge: isBn
+        ? `${fmt(opRecords.filter((r) => r.recordType === 'question_paper').length)} সেট`
+        : `${opRecords.filter((r) => r.recordType === 'question_paper').length} Papers`,
+    },
+    {
       id: 'admit-card' as ActivityId,
       nameBn: 'প্রবেশপত্র',
       nameEn: 'Admit Card',
@@ -525,6 +539,15 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
       {activeActivity === 'routine' && (
         <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
           <ExamRoutine initialExamId={selectedExamId} hideTopHeader={true} />
+        </div>
+      )}
+
+      {activeActivity === 'question-omr' && (
+        <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+          <QuestionPaperAndOmrBuilder
+            selectedSession={selectedSession}
+            selectedExamId={effectiveExamId}
+          />
         </div>
       )}
 

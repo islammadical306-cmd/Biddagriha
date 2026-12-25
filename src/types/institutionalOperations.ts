@@ -272,7 +272,66 @@ export interface HostelAllocation {
 export type ExamOperationRecordType =
   | 'invigilator_duty'
   | 'script_dispatch'
-  | 'supply_item';
+  | 'supply_item'
+  | 'question_paper';
+
+export interface ExamQuestionCqItem {
+  id: string;
+  order: number;
+  stemText: string;
+  partA?: string;
+  partB?: string;
+  partC?: string;
+  partD?: string;
+  marksA?: number;
+  marksB?: number;
+  marksC?: number;
+  marksD?: number;
+  totalMarks: number;
+}
+
+export interface ExamQuestionMcqItem {
+  id: string;
+  order: number;
+  questionText: string;
+  optionA: string;
+  optionB: string;
+  optionC: string;
+  optionD: string;
+  correctOption: 'A' | 'B' | 'C' | 'D';
+}
+
+export interface ExamQuestionPaperPayload {
+  id: string;
+  examId: string;
+  session: string;
+  classId: string;
+  groupId?: string;
+  subjectMappingId?: string;
+  subjectCode?: string;
+  subjectName: string;
+  subjectNameBn: string;
+  formatMode: 'cq_mcq' | 'written_short_mcq' | 'madrasah_combined' | 'mcq_omr_only';
+  setCode: 'ক' | 'খ' | 'গ' | 'ঘ';
+  examDurationText: string;
+  mcqDurationText?: string;
+  fullMarks: number;
+  cqMarks: number;
+  mcqMarks: number;
+  passMarks?: number;
+  cqInstruction: string;
+  mcqInstruction: string;
+  specialNote?: string;
+  omrTotalQuestions: number;
+  omrOptionStyle: 'bn' | 'en';
+  omrIncludeRollGrid: boolean;
+  omrIncludeRegGrid: boolean;
+  omrIncludeSetCode: boolean;
+  omrIncludeSubjectCode: boolean;
+  cqQuestions: ExamQuestionCqItem[];
+  mcqQuestions: ExamQuestionMcqItem[];
+  updatedAt: string;
+}
 
 export interface ExamOperationRecord {
   id: string;
@@ -302,6 +361,8 @@ export interface ExamOperationRecord {
   requiredQty?: number;
   availableQty?: number;
   supplyStatus?: 'ready' | 'low_stock' | 'ordered';
+  // Question paper & OMR payload
+  questionPaper?: ExamQuestionPaperPayload;
   remarks?: string;
   updatedAt: string;
 }

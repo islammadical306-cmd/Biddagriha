@@ -157,4 +157,16 @@ describe('Biddyagriho Branding & New Features Verification', () => {
     expect(useAuthStore.getState().activeRole).toBe('teacher');
     expect(useAuthStore.getState().currentUser?.staffId).toBe('stf_test_1');
   });
+
+  it('exposes QuestionPaperAndOmrBuilder and printable OMR/Question PDF sheets cleanly', async () => {
+    const builderMod = await import('../components/exam/internal/QuestionPaperAndOmrBuilder');
+    const pdfMod = await import('../utils/questionOmrPdf');
+    expect(builderMod.QuestionPaperAndOmrBuilder).toBeDefined();
+    expect(pdfMod.QuestionPaperPrintSheet).toBeDefined();
+    expect(pdfMod.OmrSheetPrintSheet).toBeDefined();
+    expect(pdfMod.AnswerKeyPrintSheet).toBeDefined();
+    expect(typeof pdfMod.exportQuestionPaperPdf).toBe('function');
+    expect(typeof pdfMod.exportOmrSheetPdf).toBe('function');
+    expect(typeof pdfMod.exportAnswerKeyPdf).toBe('function');
+  });
 });
