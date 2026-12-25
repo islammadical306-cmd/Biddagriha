@@ -16,6 +16,8 @@ export interface UpdateReleaseInfo {
   body: string;
   downloadUrl?: string;
   assetName?: string;
+  portableDownloadUrl?: string;
+  portableAssetName?: string;
   htmlUrl?: string;
   isMandatory?: boolean;
   minSupportedVersion?: string;
@@ -84,12 +86,19 @@ export async function checkForAppUpdates(): Promise<UpdateCheckResult> {
     const hasUpdate = isNewerVersion(remoteVersion, currentVersion);
 
     let parsedManifest: SignedUpdateManifest | null = null;
-    let downloadUrl = data.html_url;
+    let downloadUrl = `https://github.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/releases/latest`;
     let assetName = `Biddagriha-Setup-${remoteVersion}.exe`;
+    let portableDownloadUrl = '';
+    let portableAssetName = `Biddagriha-Portable-${remoteVersion}.exe`;
     let fileSizeBytes = 0;
     let sha256 = '';
     let signature = '';
     let isDevelopmentUnsigned = true;
+
+    const sanitizeRepoUrl = (url?: string) => {
+      if (!url || /AhammadAnsar|Biddalok\.by\.SoftDows/i.test(url)) return '';
+      return url;
+    };
 
     // Check if a signed release-manifest.json exists among assets
     if (Array.isArray(data.assets) && data.assets.length > 0) {
@@ -102,8 +111,10 @@ export async function checkForAppUpdates(): Promise<UpdateCheckResult> {
             const validation = validateUpdateManifest(rawJson);
             if (validation.isValid && validation.manifest) {
               parsedManifest = validation.manifest;
-              downloadUrl = validation.manifest.assets.installer.downloadUrl || downloadUrl;
+              downloadUrl = sanitizeRepoUrl(validation.manifest.assets.installer.downloadUrl) || downloadUrl;
               assetName = validation.manifest.assets.installer.fileName || assetName;
+              portableDownloadUrl = sanitizeRepoUrl(validation.manifest.assets.portable?.downloadUrl) || portableDownloadUrl;
+              portableAssetName = validation.manifest.assets.portable?.fileName || portableAssetName;
               fileSizeBytes = validation.manifest.assets.installer.fileSizeBytes || 0;
               sha256 = validation.manifest.assets.installer.sha256 || '';
               signature = validation.manifest.assets.installer.signature || '';
@@ -115,16 +126,23 @@ export async function checkForAppUpdates(): Promise<UpdateCheckResult> {
         }
       }
 
-      // If manifest did not provide installer details, inspect assets for .exe
-      if (!sha256) {
-        const exeAsset = data.assets.find((a: any) => a.name.endsWith('.exe')) || data.assets[0];
-        if (exeAsset) {
-          downloadUrl = exeAsset.browser_download_url;
-          assetName = exeAsset.name;
-          fileSizeBytes = exeAsset.size || 0;
-        }
+      const setupAsset =
+        data.assets.find((a: any) => a.name.endsWith('.exe') && /setup/i.test(a.name)) ||
+        data.assets.find((a: any) => a.name.endsWith('.exe') && !/portable/i.test(a.name));
+      if (setupAsset?.browser_download_url) {
+        downloadUrl = sanitizeRepoUrl(setupAsset.browser_download_url) || downloadUrl;
+        assetName = setupAsset.name || assetName;
+        if (!fileSizeBytes) fileSizeBytes = setupAsset.size || 0;
+      }
 
-        // Look for checksum file (.sha256 or CHECKSUMS)
+      const portableAsset = data.assets.find((a: any) => a.name.endsWith('.exe') && /portable/i.test(a.name));
+      if (portableAsset?.browser_download_url) {
+        portableDownloadUrl = sanitizeRepoUrl(portableAsset.browser_download_url) || portableDownloadUrl;
+        portableAssetName = portableAsset.name || portableAssetName;
+      }
+
+      // If manifest did not provide SHA-256, look for checksum file (.sha256 or CHECKSUMS)
+      if (!sha256) {
         const checksumAsset = data.assets.find((a: any) => a.name.includes('.sha256') || a.name.includes('CHECKSUM'));
         if (checksumAsset && checksumAsset.browser_download_url) {
           try {
@@ -146,11 +164,13 @@ export async function checkForAppUpdates(): Promise<UpdateCheckResult> {
     const releaseInfo: UpdateReleaseInfo = {
       version: remoteVersion,
       releaseDate: data.published_at ? new Date(data.published_at).toLocaleDateString('bn-BD') : 'সম্প্রতি প্রকাশিত',
-      name: data.name || `বিদ্যাগৃহ ভার্সন ${remoteVersion}`,
-      body: data.body || 'নতুন ফিচার এবং পারফরম্যান্স অপ্টিমাইজেশন যুক্ত করা হয়েছে।',
+      name: `বিদ্যাগৃহ সংস্করণ v${remoteVersion}`,
+      body: (data.body || 'নতুন ফিচার এবং পারফরম্যান্স অপ্টিমাইজেশন যুক্ত করা হয়েছে।').replace(/AhammadAnsar\/Biddalok/gi, `${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}`),
       downloadUrl,
       assetName,
-      htmlUrl: data.html_url,
+      portableDownloadUrl: portableDownloadUrl || undefined,
+      portableAssetName: portableDownloadUrl ? portableAssetName : undefined,
+      htmlUrl: sanitizeRepoUrl(data.html_url) || `${GITHUB_REPO_URL}/releases/latest`,
       minSupportedVersion: parsedManifest?.minSupportedAppVersion || MIN_SUPPORTED_APP_VERSION,
       minCompatibleSchemaVersion: parsedManifest?.minCompatibleSchemaVersion || MIN_COMPATIBLE_SCHEMA_VERSION,
       fileSizeBytes,

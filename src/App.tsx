@@ -183,7 +183,9 @@ export default function App() {
 
   React.useEffect(() => {
     const appName = whiteLabel?.enabled && whiteLabel.appName ? whiteLabel.appName : (institution?.nameBn || institution?.name || 'বিদ্যাগৃহ (Biddagriha)');
-    const appIcon = whiteLabel?.enabled && whiteLabel.appIcon ? whiteLabel.appIcon : (institution?.logoUrl || './icon.png');
+    const rawLogo = whiteLabel?.enabled && whiteLabel.appIcon ? whiteLabel.appIcon : institution?.logoUrl;
+    const isLegacyAsset = !rawLogo || rawLogo === './icon.svg' || rawLogo === './icon.png' || rawLogo === '/icon.svg' || rawLogo === '/icon.png';
+    const appIcon = isLegacyAsset ? './biddagriha-logo.png' : rawLogo;
     
     document.title = appName;
     

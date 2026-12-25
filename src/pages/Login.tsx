@@ -46,10 +46,17 @@ export default function Login() {
       ? institution?.nameBn || institution?.name || 'বিদ্যাগৃহ ইআরপি'
       : institution?.name || institution?.nameBn || 'Biddyagriho ERP';
 
-  const logo =
+  const rawLogo =
     whiteLabel?.enabled && whiteLabel.appIcon
       ? whiteLabel.appIcon
-      : institution?.logoUrl || institution?.logo || './icon.png';
+      : institution?.logoUrl || institution?.logo;
+  const isLegacyLogo =
+    !rawLogo ||
+    rawLogo === './icon.svg' ||
+    rawLogo === './icon.png' ||
+    rawLogo === '/icon.svg' ||
+    rawLogo === '/icon.png';
+  const logo = isLegacyLogo ? './biddagriha-logo.png' : rawLogo;
 
   const institutionSubtitle = isBn
     ? institution?.addressBn || institution?.address || ''

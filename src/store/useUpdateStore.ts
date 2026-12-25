@@ -9,6 +9,7 @@ import { APP_VERSION } from '../version';
 import { SignedUpdateManifest, UpdatePreflightReport } from '../types/update';
 import { validateUpdateManifest, computeFileSha256 } from '../services/updateManifestService';
 import { runUpdatePreflightCheck } from '../services/updatePreflightService';
+import { toast } from '../utils/toast';
 
 interface UpdateStore {
   isChecking: boolean;
@@ -71,6 +72,11 @@ export const useUpdateStore = create<UpdateStore>((set, get) => ({
         errorMessage: result.error || null,
         bannerDismissed: false
       });
+      if (result.hasUpdate && result.latestRelease) {
+        toast.info(`নতুন বিদ্যাগৃহ আপডেট v${result.latestRelease.version} পাওয়া গেছে!`);
+      } else if (!silent && !result.error) {
+        toast.success(`আপনি সর্বশেষ বিদ্যাগৃহ v${result.currentVersion} সংস্করণ ব্যবহার করছেন।`);
+      }
     } catch (err: any) {
       set({
         isChecking: false,

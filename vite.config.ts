@@ -12,7 +12,16 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'icon.png', 'icon.ico', 'fonts/**/*.woff2', 'fonts/**/*.ttf'],
+        includeAssets: [
+          'biddagriha-logo.png',
+          'biddagriha-256.png',
+          'biddagriha.ico',
+          'icon.svg',
+          'icon.png',
+          'icon.ico',
+          'fonts/**/*.woff2',
+          'fonts/**/*.ttf'
+        ],
         manifest: {
           name: 'বিদ্যাগৃহ (Biddagriha)',
           short_name: 'বিদ্যাগৃহ',
@@ -20,18 +29,21 @@ export default defineConfig(() => {
           theme_color: '#ffffff',
           icons: [
             {
-              src: 'icon.png',
-              sizes: '192x192',
+              src: 'biddagriha-256.png',
+              sizes: '256x256',
               type: 'image/png'
             },
             {
-              src: 'icon.png',
+              src: 'biddagriha-logo.png',
               sizes: '512x512',
               type: 'image/png'
             }
           ]
         },
         workbox: {
+          cleanupOutdatedCaches: true,
+          skipWaiting: true,
+          clientsClaim: true,
           maximumFileSizeToCacheInBytes: 5000000,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,ttf}'],
           navigateFallback: 'index.html',

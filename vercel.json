@@ -3,5 +3,16 @@
   "framework": "vite",
   "installCommand": "npm ci --ignore-scripts",
   "buildCommand": "npx vite build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(sw\\.js|manifest\\.webmanifest|index\\.html|biddagriha-logo\\.png|biddagriha-256\\.png|biddagriha\\.ico|icon\\.png|icon\\.svg|icon\\.ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    }
+  ]
 }

@@ -118,10 +118,17 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       : institution?.nameBn && language === 'bn'
       ? institution.nameBn
       : institution?.name || 'বিদ্যাগৃহ';
-  const appIcon =
+  const rawIcon =
     whiteLabel?.enabled && whiteLabel.appIcon
       ? whiteLabel.appIcon
-      : institution?.logoUrl || './icon.png';
+      : institution?.logoUrl;
+  const isLegacyIcon =
+    !rawIcon ||
+    rawIcon === './icon.svg' ||
+    rawIcon === './icon.png' ||
+    rawIcon === '/icon.svg' ||
+    rawIcon === '/icon.png';
+  const appIcon = isLegacyIcon ? './biddagriha-logo.png' : rawIcon;
   const appVersion = packageJson.version;
   const isBn = language === 'bn';
 
@@ -811,22 +818,34 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                 <SyncIndicator />
               </div>
 
-              {/* Update Pill */}
-              {hasUpdate && latestRelease && (
-                <button
-                  type="button"
-                  onClick={openUpdateModal}
-                  className="bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-semibold h-9 sm:h-8 px-2 sm:px-2.5 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
-                  title={
-                    isBn
+              {/* Release, Update & Desktop EXE Pill (Always accessible on Localhost & Online) */}
+              <button
+                type="button"
+                onClick={openUpdateModal}
+                className={`text-[11px] font-semibold h-9 sm:h-8 px-2 sm:px-2.5 rounded-lg flex items-center gap-1 transition-colors cursor-pointer ${
+                  hasUpdate && latestRelease
+                    ? 'bg-amber-500 hover:bg-amber-600 text-white animate-pulse'
+                    : 'bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800'
+                }`}
+                title={
+                  hasUpdate && latestRelease
+                    ? isBn
                       ? `নতুন আপডেট v${latestRelease.version} পাওয়া গেছে`
                       : `New update v${latestRelease.version} available`
-                  }
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">v{latestRelease.version}</span>
-                </button>
-              )}
+                    : isBn
+                    ? `বিদ্যাগৃহ রিলিজ, আপডেট ও ডেস্কটপ (.exe) ডাউনলোড (v${appVersion})`
+                    : `Biddagriha Release & Updates (v${appVersion})`
+                }
+              >
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden sm:inline">
+                  {hasUpdate && latestRelease
+                    ? `v${latestRelease.version}`
+                    : isBn
+                    ? `রিলিজ / .exe (v${appVersion})`
+                    : `v${appVersion}`}
+                </span>
+              </button>
 
               {/* Density Toggle (Comfortable / Compact) */}
               <button

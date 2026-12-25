@@ -857,10 +857,17 @@ export default function OnboardingWizard() {
       ? instNameBn.trim() || instName.trim() || 'বিদ্যাগৃহ ইআরপি'
       : instName.trim() || instNameBn.trim() || 'Biddyagriho ERP';
 
-  const previewLogo =
+  const rawPreviewLogo =
     whiteLabel?.enabled && whiteLabel.appIcon
       ? whiteLabel.appIcon
-      : instLogo || './icon.png';
+      : instLogo;
+  const isLegacyPreviewLogo =
+    !rawPreviewLogo ||
+    rawPreviewLogo === './icon.svg' ||
+    rawPreviewLogo === './icon.png' ||
+    rawPreviewLogo === '/icon.svg' ||
+    rawPreviewLogo === '/icon.png';
+  const previewLogo = isLegacyPreviewLogo ? './biddagriha-logo.png' : rawPreviewLogo;
 
   const stepsMeta = [
     {
