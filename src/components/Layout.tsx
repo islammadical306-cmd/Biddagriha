@@ -1262,7 +1262,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         {/* Floating Frosted Notifications Popover */}
         {notificationsOpen && (
           <div
-            className="fixed bottom-16 left-3 right-3 sm:right-auto sm:w-80 lg:left-[268px] z-[65] rounded-[22px] bg-white/88 dark:bg-slate-900/92 backdrop-blur-2xl border border-white/80 dark:border-slate-700 shadow-2xl p-4 space-y-3 print:hidden"
+            className="fixed bottom-[120px] left-3 right-3 sm:right-auto sm:left-4 sm:w-72 z-[65] rounded-[22px] bg-white/92 dark:bg-slate-900/95 backdrop-blur-2xl border border-white/85 dark:border-slate-700 shadow-2xl p-4 space-y-3 print:hidden"
             role="dialog"
             aria-label={isBn ? 'নোটিফিকেশনস' : 'Notifications'}
           >
@@ -1345,10 +1345,10 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           </div>
         )}
 
-        {/* Floating Frosted User Profile Popover */}
+        {/* Floating Frosted User Profile Popover (Anchored directly above bottom-left Super Admin tile) */}
         {profilePopoverOpen && (
           <div
-            className="fixed bottom-16 left-3 lg:left-[268px] w-64 z-[65] rounded-[22px] bg-white/90 dark:bg-slate-900/95 backdrop-blur-2xl border border-white/80 dark:border-slate-700 shadow-2xl p-3 space-y-1.5 print:hidden"
+            className="fixed bottom-[76px] left-3.5 sm:left-4 w-[228px] z-[65] rounded-[20px] bg-white/94 dark:bg-slate-900/96 backdrop-blur-2xl border border-white/90 dark:border-slate-700 shadow-2xl p-3 space-y-1.5 print:hidden"
             role="menu"
           >
             <div className="px-2.5 py-2 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
