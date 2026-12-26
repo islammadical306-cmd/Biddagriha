@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { useAppStore } from '../../store/useAppStore';
 
 export const KESTREL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -7,7 +8,7 @@ export const KESTREL_SPRING = {
   type: 'spring' as const,
   stiffness: 420,
   damping: 36,
-  mass: 0.65
+  mass: 0.65,
 };
 
 interface PageTransitionProps {
@@ -17,26 +18,27 @@ interface PageTransitionProps {
 }
 
 /**
- * Subtle, critically damped route transition (180ms) with zero bounce
- * and automatic reduced-motion compliance.
+ * Liquid-glass frosted blur dissolve route transition (340ms)
+ * respecting both OS reduced-motion and user's Reduce Motion toggle.
  */
 export const PageTransition: React.FC<PageTransitionProps> = ({
   routeKey,
   children,
-  className = ''
+  className = '',
 }) => {
-  const prefersReduced = useReducedMotion();
+  const osReduced = useReducedMotion();
+  const userReduceMotion = useAppStore((s) => Boolean(s.uiPreferences?.reduceMotion));
 
-  if (prefersReduced) {
+  if (osReduced || userReduceMotion) {
     return <div className={className}>{children}</div>;
   }
 
   return (
     <motion.div
       key={routeKey}
-      initial={{ opacity: 0, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.18, ease: KESTREL_EASE }}
+      initial={{ opacity: 0, scale: 0.985, filter: 'blur(14px)' }}
+      animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+      transition={{ duration: 0.34, ease: KESTREL_EASE }}
       className={className}
     >
       {children}
@@ -51,11 +53,12 @@ interface ActiveIndicatorProps {
 
 export const AnimatedActiveIndicator: React.FC<ActiveIndicatorProps> = ({
   layoutId,
-  className = ''
+  className = '',
 }) => {
-  const prefersReduced = useReducedMotion();
+  const osReduced = useReducedMotion();
+  const userReduceMotion = useAppStore((s) => Boolean(s.uiPreferences?.reduceMotion));
 
-  if (prefersReduced) {
+  if (osReduced || userReduceMotion) {
     return <span className={className} aria-hidden="true" />;
   }
 

@@ -19,6 +19,7 @@ import { migrateZustandToDexie } from './db/database';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import { useSystemFontSync } from './hooks/useSystemFontSync';
 import { useUiPreferencesSync } from './hooks/useUiPreferencesSync';
+import { applyGlassThemeVariables } from './constants/glassTheme';
 import { VersionUpgradeWelcomeModal } from './components/ui/VersionUpgradeWelcomeModal';
 import { MotionConfig } from 'motion/react';
 
@@ -66,6 +67,14 @@ const Support = lazyWithRetry(() => import('./pages/Support'));
 const Activities = lazyWithRetry(() => import('./pages/Activities'));
 const Website = lazyWithRetry(() => import('./pages/Website'));
 const Reports = lazyWithRetry(() => import('./pages/Reports'));
+
+const GlassAnalyticsPage = lazyWithRetry(() => import('./pages/glass/GlassAnalyticsPage'));
+const DirectoryPage = lazyWithRetry(() => import('./pages/glass/DirectoryPage'));
+const AcademicSchedulePage = lazyWithRetry(() => import('./pages/glass/AcademicSchedulePage'));
+const MediaLibraryPage = lazyWithRetry(() => import('./pages/glass/MediaLibraryPage'));
+const NoticesInboxPage = lazyWithRetry(() => import('./pages/glass/NoticesInboxPage'));
+const ActivityLogPage = lazyWithRetry(() => import('./pages/glass/ActivityLogPage'));
+const AppearanceSettingsPage = lazyWithRetry(() => import('./pages/glass/AppearanceSettingsPage'));
 
 const TestimonialVerificationPage = lazyWithRetry(() => import('./pages/TestimonialVerificationPage'));
 const TransferCertificateVerificationPage = lazyWithRetry(() => import('./pages/TransferCertificateVerificationPage'));
@@ -162,10 +171,15 @@ export default function App() {
   const whiteLabel = useAppStore(state => state.whiteLabel);
   const institution = useAppStore(state => state.institution);
   const systemFontSettings = useAppStore(state => state.systemFontSettings);
+  const uiPreferences = useAppStore(state => state.uiPreferences);
 
   // Universal System Font Orchestrator (F-19) & Theme/Density Sync
   useSystemFontSync();
   useUiPreferencesSync();
+
+  React.useEffect(() => {
+    applyGlassThemeVariables(uiPreferences);
+  }, [uiPreferences]);
 
   React.useEffect(() => {
     // Run migration sequence if needed once on boot
@@ -279,7 +293,7 @@ export default function App() {
   }
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={uiPreferences?.reduceMotion ? 'always' : 'user'}>
       <ErrorBoundary>
       <Toaster 
         position="top-right" 
@@ -361,6 +375,15 @@ export default function App() {
               {/* Testimonial & Certificates */}
               <Route path="/testimonial" element={<RequireRole allowedRoles={['super_admin', 'admin']}><Testimonial /></RequireRole>} />
               <Route path="/communication" element={<RequireRole allowedRoles={['super_admin', 'admin']}><Communication /></RequireRole>} />
+
+              {/* Warm Frosted Glassmorphism Extended Screens */}
+              <Route path="/analytics" element={<RequireRole allowedRoles={['super_admin', 'admin', 'accountant']}><GlassAnalyticsPage /></RequireRole>} />
+              <Route path="/directory" element={<RequireRole allowedRoles={['super_admin', 'admin', 'staff']}><DirectoryPage /></RequireRole>} />
+              <Route path="/schedule" element={<RequireRole allowedRoles={['super_admin', 'admin']}><AcademicSchedulePage /></RequireRole>} />
+              <Route path="/media-library" element={<RequireRole allowedRoles={['super_admin', 'admin', 'staff']}><MediaLibraryPage /></RequireRole>} />
+              <Route path="/inbox" element={<RequireRole allowedRoles={['super_admin', 'admin']}><NoticesInboxPage /></RequireRole>} />
+              <Route path="/activity-log" element={<RequireRole allowedRoles={['super_admin', 'admin']}><ActivityLogPage /></RequireRole>} />
+              <Route path="/settings/appearance" element={<RequireRole allowedRoles={['super_admin', 'admin', 'teacher', 'accountant', 'staff']}><AppearanceSettingsPage /></RequireRole>} />
               
               {/* Academic - Teachers & Admins */}
               <Route path="/academic" element={<RequireRole allowedRoles={['super_admin', 'admin', 'teacher']}><Academic /></RequireRole>} />

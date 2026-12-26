@@ -130,7 +130,7 @@ export const QuickCommandPalette: React.FC<QuickCommandPaletteProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[70] bg-slate-950/55 backdrop-blur-[2px] flex items-start justify-center pt-3 sm:pt-[12vh] px-3 sm:px-4 pb-safe print:hidden"
+      className="fixed inset-0 z-[70] bg-slate-950/35 backdrop-blur-sm flex items-start justify-center pt-3 sm:pt-[12vh] px-3 sm:px-4 pb-safe print:hidden"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -138,9 +138,9 @@ export const QuickCommandPalette: React.FC<QuickCommandPaletteProps> = ({
       aria-modal="true"
       aria-label={isBn ? 'দ্রুত নেভিগেশন' : 'Quick Navigation'}
     >
-      <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-2rem)] sm:max-h-[76dvh]">
-        <div className="flex items-center gap-2.5 px-3.5 py-3 sm:py-2.5 border-b border-slate-200 dark:border-slate-800 shrink-0">
-          <Search className="w-4 h-4 text-slate-400 shrink-0" />
+      <div className="w-full max-w-lg bg-white/85 dark:bg-slate-900/90 backdrop-blur-2xl rounded-[24px] border border-white/80 dark:border-slate-700/80 shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-2rem)] sm:max-h-[76dvh]">
+        <div className="flex items-center gap-2.5 px-4 py-3 border-b border-white/60 dark:border-slate-800 shrink-0">
+          <Search className="w-4 h-4 text-[var(--glass-accent)] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -149,23 +149,23 @@ export const QuickCommandPalette: React.FC<QuickCommandPaletteProps> = ({
             placeholder={
               isBn
                 ? 'মডিউল বা শিক্ষার্থীর নাম / রোল / আইডি খুঁজুন...'
-                : 'Jump to module or search student name / roll / ID...'
+                : 'Search pages, students, or run an action...'
             }
-            className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-[#1C1917] dark:text-slate-100 placeholder:text-slate-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+            className="w-8 h-8 flex items-center justify-center rounded-full text-slate-500 hover:text-[#1C1917] dark:hover:text-slate-200 hover:bg-white/70 dark:hover:bg-slate-800 cursor-pointer shrink-0"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto overscroll-y-contain py-1.5 divide-y divide-slate-100 dark:divide-slate-800/60">
+        <div className="flex-1 overflow-y-auto overscroll-y-contain py-1.5 divide-y divide-white/40 dark:divide-slate-800/60">
           {results.length === 0 ? (
-            <div className="py-10 text-center text-xs text-slate-400">
+            <div className="py-10 text-center text-xs text-slate-500">
               {isBn ? 'কোনো ফলাফল পাওয়া যায়নি' : 'No matching modules or records found'}
             </div>
           ) : (
@@ -181,18 +181,18 @@ export const QuickCommandPalette: React.FC<QuickCommandPaletteProps> = ({
                     navigate(item.path);
                     onClose();
                   }}
-                  className={`w-full px-3.5 py-2.5 sm:py-2 min-h-[46px] sm:min-h-0 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                  className={`w-full px-4 py-2.5 sm:py-2 min-h-[46px] sm:min-h-0 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-indigo-50/90 dark:bg-indigo-950/60 text-indigo-950 dark:text-indigo-100'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                      ? 'bg-[var(--glass-accent-soft)] text-[#1C1917] dark:text-white'
+                      : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-800/60'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
-                      className={`w-8 h-8 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                      className={`w-8 h-8 sm:w-7 sm:h-7 rounded-xl flex items-center justify-center shrink-0 ${
                         selected
-                          ? 'bg-indigo-600 text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                          ? 'bg-[var(--glass-accent)] text-white shadow-xs'
+                          : 'bg-white/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                       }`}
                     >
                       <Icon className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
@@ -206,7 +206,7 @@ export const QuickCommandPalette: React.FC<QuickCommandPaletteProps> = ({
                   </div>
                   <ArrowRight
                     className={`w-3.5 h-3.5 shrink-0 transition-transform ${
-                      selected ? 'text-indigo-600 dark:text-indigo-400 translate-x-0.5' : 'text-slate-300 dark:text-slate-600'
+                      selected ? 'text-[var(--glass-accent)] translate-x-0.5' : 'text-slate-400 dark:text-slate-600'
                     }`}
                   />
                 </button>
@@ -215,7 +215,7 @@ export const QuickCommandPalette: React.FC<QuickCommandPaletteProps> = ({
           )}
         </div>
 
-        <div className="hidden sm:flex px-3.5 py-2 bg-slate-50 dark:bg-slate-950/70 border-t border-slate-200 dark:border-slate-800 items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 shrink-0">
+        <div className="hidden sm:flex px-4 py-2 bg-white/60 dark:bg-slate-950/70 border-t border-white/60 dark:border-slate-800 items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 shrink-0">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
               <CornerDownLeft className="w-3 h-3" /> {isBn ? 'খুলুন' : 'Open'}

@@ -1805,11 +1805,16 @@ export interface MarksheetStudioSettings {
 
 export type UiThemeMode = 'light' | 'dark' | 'system';
 export type UiDensityMode = 'comfortable' | 'compact';
+export type GlassAccentId = 'coral' | 'emerald' | 'ocean' | 'indigo' | 'rose' | 'charcoal';
 
 export interface UiPreferences {
  theme: UiThemeMode;
  density: UiDensityMode;
  sidebarCollapsed: boolean;
+ accentPreset?: GlassAccentId;
+ glassFrost?: number; // 0 to 100
+ reduceMotion?: boolean;
+ sidebarDockMode?: 'float' | 'dock';
 }
 
 export type AttestationStudentType = 'currently_studying' | 'previously_studied';
