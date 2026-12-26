@@ -391,16 +391,8 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
 
   const activities = [
     {
-      id: 'examinee-attendance' as ActivityId,
-      nameBn: 'পরীক্ষার্থী হাজিরা',
-      nameEn: 'Examinee Attendance',
-      descBn: 'শ্রেণিভিত্তিক পরীক্ষার্থী নির্বাচন ও দৈনিক বিষয়ভিত্তিক হাজিরা',
-      icon: UserCheck,
-      accent: 'from-purple-600 to-indigo-600',
-      badge: isBn ? 'নির্বাচন ও হাজিরা' : 'Attendance',
-    },
-    {
       id: 'routine' as ActivityId,
+      serial: 1,
       nameBn: 'পরীক্ষার রুটিন',
       nameEn: 'Exam Routine',
       descBn: 'তারিখ, সময় ও বিষয় অনুযায়ী পূর্ণাঙ্গ পরীক্ষার সময়সূচি',
@@ -410,6 +402,7 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
     },
     {
       id: 'question-omr' as ActivityId,
+      serial: 2,
       nameBn: 'প্রশ্নপত্র ও OMR শীট',
       nameEn: 'Question & OMR Sheet',
       descBn: 'কারিকুলাম অনুযায়ী সৃজনশীল/লিখিত, MCQ প্রশ্নপত্র ও OMR শীট তৈরি ও প্রিন্ট',
@@ -421,6 +414,7 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
     },
     {
       id: 'admit-card' as ActivityId,
+      serial: 3,
       nameBn: 'প্রবেশপত্র',
       nameEn: 'Admit Card',
       descBn: 'ছবি, কিউআর কোড ও বিষয় তালিকাসহ ডিজিটাল প্রবেশপত্র প্রস্তুত',
@@ -430,6 +424,7 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
     },
     {
       id: 'hall-setup' as ActivityId,
+      serial: 4,
       nameBn: 'এক্সাম হল সেটআপ',
       nameEn: 'Hall Setup',
       descBn: 'পরীক্ষা কক্ষ, বেঞ্চ ও আসন ধারণক্ষমতা বিন্যাস',
@@ -439,6 +434,7 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
     },
     {
       id: 'desk-label' as ActivityId,
+      serial: 5,
       nameBn: 'ডেস্ক লেবেল',
       nameEn: 'Desk Label',
       descBn: 'বেঞ্চে লাগানোর রোল, নাম ও শ্রেণিযুক্ত আসন লেবেল স্টিকার প্রিন্ট',
@@ -448,6 +444,7 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
     },
     {
       id: 'invigilator' as ActivityId,
+      serial: 6,
       nameBn: 'ইনভিজিলেটর সেটআপ',
       nameEn: 'Invigilator Setup',
       descBn: 'কক্ষভিত্তিক পরিদর্শক শিক্ষক দায়িত্ব বণ্টন ও সংরক্ষিত ডিউটি রোস্টার',
@@ -458,16 +455,18 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
         : `${allExamDuties.filter((d) => d.staffId).length} Duties`,
     },
     {
-      id: 'attendance-bill' as ActivityId,
-      nameBn: 'প্রত্যবেক্ষক হাজিরা ও ভাতা',
-      nameEn: 'Attendance & Bill',
-      descBn: 'ডিউটিরত শিক্ষকদের পরীক্ষার হাজিরা শিট ও সম্মানী ভাতা হিসাব',
-      icon: Clock,
-      accent: 'from-rose-500 to-pink-600',
-      badge: isBn ? 'হাজিরা ও বিল' : 'Honorarium',
+      id: 'examinee-attendance' as ActivityId,
+      serial: 7,
+      nameBn: 'পরীক্ষার্থী হাজিরা',
+      nameEn: 'Examinee Attendance',
+      descBn: 'শ্রেণিভিত্তিক পরীক্ষার্থী নির্বাচন ও দৈনিক বিষয়ভিত্তিক হাজিরা',
+      icon: UserCheck,
+      accent: 'from-purple-600 to-indigo-600',
+      badge: isBn ? 'নির্বাচন ও হাজিরা' : 'Attendance',
     },
     {
       id: 'script-dispatch' as ActivityId,
+      serial: 8,
       nameBn: 'উত্তরপত্র বিতরণ ও গ্রহণ',
       nameEn: 'Script Dispatch',
       descBn: 'মূল খাতা ও অতিরিক্ত লুজ শিট বিতরণ এবং অব্যবহৃত খাতা ফেরত হিসাব',
@@ -476,7 +475,18 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
       badge: isBn ? 'খাতা রেজিস্টার' : 'Scripts',
     },
     {
+      id: 'attendance-bill' as ActivityId,
+      serial: 9,
+      nameBn: 'প্রত্যবেক্ষক হাজিরা ও ভাতা',
+      nameEn: 'Attendance & Bill',
+      descBn: 'ডিউটিরত শিক্ষকদের পরীক্ষার হাজিরা শিট ও সম্মানী ভাতা হিসাব',
+      icon: Clock,
+      accent: 'from-rose-500 to-pink-600',
+      badge: isBn ? 'হাজিরা ও বিল' : 'Honorarium',
+    },
+    {
       id: 'logistics' as ActivityId,
+      serial: 10,
       nameBn: 'লজিস্টিক ও সরঞ্জাম',
       nameEn: 'Logistics',
       descBn: 'উত্তরপত্র, প্রশ্ন প্যাকেট ও পরীক্ষা স্টেশনারি মজুদ ট্র্যাকিং',
@@ -518,6 +528,7 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="opacity-75 font-mono text-[10px]">{fmt(String(act.serial).padStart(2, '0'))}.</span>
                     <span>{isBn ? act.nameBn : act.nameEn}</span>
                   </button>
                 );
@@ -1126,31 +1137,37 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
       )}
 
       {activeActivity === 'none' && (
-        <div className="flex-1 min-h-0 overflow-y-auto pr-0.5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 h-full content-start">
+        <div className="flex-1 min-h-0 overflow-y-auto pr-0.5 pb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 content-start">
             {activities.map((act) => {
               const Icon = act.icon;
+              const serialStr = fmt(String(act.serial).padStart(2, '0'));
               return (
                 <button
                   key={act.id}
                   onClick={() => setActiveActivity(act.id)}
                   type="button"
-                  className="group p-4 bg-white hover:bg-indigo-50/30 rounded-xl border border-slate-200 shadow-2xs hover:shadow-sm hover:border-indigo-300 transition-all text-left flex flex-col justify-between cursor-pointer"
+                  className="group p-3.5 bg-white hover:bg-indigo-50/35 rounded-xl border border-slate-200 shadow-2xs hover:shadow-sm hover:border-indigo-300 transition-all text-left flex flex-col justify-between cursor-pointer"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <div
-                        className={`w-9 h-9 rounded-lg bg-linear-to-br ${act.accent} text-white flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform`}
-                      >
-                        <Icon className="w-4 h-4" />
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <div className="flex items-center gap-2">
+                        <div
+                          className={`w-9 h-9 rounded-lg bg-linear-to-br ${act.accent} text-white flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform`}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80 tabular-nums">
+                          {isBn ? `ধাপ ${serialStr}` : `#${serialStr}`}
+                        </span>
                       </div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 group-hover:bg-indigo-50 group-hover:text-indigo-700 group-hover:border-indigo-200 transition-colors">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 group-hover:bg-indigo-50 group-hover:text-indigo-700 group-hover:border-indigo-200 transition-colors truncate max-w-[110px]">
                         {act.badge}
                       </span>
                     </div>
 
                     <h4 className="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-indigo-700 transition-colors mb-1">
-                      {isBn ? act.nameBn : act.nameEn}
+                      {serialStr}. {isBn ? act.nameBn : act.nameEn}
                     </h4>
                     <p className="text-[11px] text-slate-500 leading-snug line-clamp-2">
                       {act.descBn}
