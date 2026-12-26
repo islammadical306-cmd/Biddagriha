@@ -10,6 +10,8 @@ export interface StorageStatus {
 }
 
 const memoryStorageFallback = new Map<string, string>();
+const pendingPersistTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const pendingPersistPayloads = new Map<string, { storage: StateStorage; serialized: string }>();
 
 const statusInfo: StorageStatus = {
   isPersisting: false,
@@ -19,11 +21,45 @@ const statusInfo: StorageStatus = {
   totalPersistOperations: 0
 };
 
+async function commitCoalescedWrite(key: string): Promise<void> {
+  const timer = pendingPersistTimers.get(key);
+  if (timer) {
+    clearTimeout(timer);
+    pendingPersistTimers.delete(key);
+  }
+  const entry = pendingPersistPayloads.get(key);
+  if (!entry) return;
+  pendingPersistPayloads.delete(key);
+  await entry.storage.setItem(key, entry.serialized);
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', () => {
+    for (const key of Array.from(pendingPersistPayloads.keys())) {
+      void commitCoalescedWrite(key);
+    }
+  });
+}
+
 export const storageQueueManager = {
-  getQueueLength: () => statusInfo.pendingWritesCount,
-  flushPendingWrites: async (key?: string) => {},
+  getQueueLength: () => statusInfo.pendingWritesCount + pendingPersistPayloads.size,
+  flushPendingWrites: async (key?: string) => {
+    if (key) {
+      await commitCoalescedWrite(key);
+      return;
+    }
+    await Promise.all(
+      Array.from(pendingPersistPayloads.keys()).map((k) => commitCoalescedWrite(k))
+    );
+  },
   addStatusListener: (listener: any) => () => {},
   removeFromMemoryCache: (key: string) => {
+    const timer = pendingPersistTimers.get(key);
+    if (timer) {
+      clearTimeout(timer);
+      pendingPersistTimers.delete(key);
+    }
+    pendingPersistPayloads.delete(key);
     memoryStorageFallback.delete(key);
   },
   getStatus: (): StorageStatus => ({ ...statusInfo })
@@ -102,8 +138,22 @@ export function createSafeJsonStorage<S = any>(getStorage: () => StateStorage): 
     setItem: async (name: string, value: StorageValue<S>): Promise<void> => {
       try {
         const storage = getStorage();
+        // Immediate commit in headless/Vitest environments without IndexedDB
+        if (typeof indexedDB === 'undefined') {
+          await storage.setItem(name, JSON.stringify(value));
+          return;
+        }
+        // Coalesce bursty UI updates in browser IndexedDB without blocking interactive frames
         const serialized = JSON.stringify(value);
-        await storage.setItem(name, serialized);
+        pendingPersistPayloads.set(name, { storage, serialized });
+        const existingTimer = pendingPersistTimers.get(name);
+        if (existingTimer) clearTimeout(existingTimer);
+        await new Promise<void>((resolve) => {
+          const timer = setTimeout(() => {
+            commitCoalescedWrite(name).finally(resolve);
+          }, 60);
+          pendingPersistTimers.set(name, timer);
+        });
       } catch (err) {
         console.warn(`[createSafeJsonStorage] Failed to persist ${name}:`, err);
       }

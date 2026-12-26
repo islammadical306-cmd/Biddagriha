@@ -46,7 +46,7 @@ import {
 import { useAppStore } from '../store/useAppStore';
 import { useAuthStore } from '../store/useAuthStore';
 import { useUpdateStore } from '../store/useUpdateStore';
-import { useSchoolGlassAnalytics } from '../hooks/useSchoolGlassAnalytics';
+import { useLiveNotifications } from '../hooks/useLiveNotifications';
 import { toBengaliNumber } from '../utils/bengaliUtils';
 import { SupportModal } from './SupportModal';
 import { FloatingSupportWidget } from './FloatingSupportWidget';
@@ -111,7 +111,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     updateUiPreferences
   } = useAppStore();
   const { activeRole, currentUser, isAuthenticated, logout } = useAuthStore();
-  const glassAnalytics = useSchoolGlassAnalytics();
+  const glassAnalytics = useLiveNotifications();
   const unreadFeedCount = useMemo(() => {
     const items = glassAnalytics.combinedFeed || [];
     if (!notificationsReadAt) return Math.min(99, items.length);
@@ -159,11 +159,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     setSupportModalOpen(true);
   };
 
-  // Silent update check once on mount
+  // Silent update check after initial route settles
   useEffect(() => {
     const timer = setTimeout(() => {
       checkUpdates(true);
-    }, 2500);
+    }, 4500);
     return () => clearTimeout(timer);
   }, [checkUpdates]);
 

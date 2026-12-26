@@ -106,13 +106,13 @@ export function applySystemFonts(
     root.style.removeProperty('-moz-osx-font-smoothing');
   }
 
-  // Dynamically load Google Webfonts if online and needed
+  // Dynamically load Google Webfonts ONLY for fonts not already bundled locally offline
   const requiredGoogleFonts: string[] = [];
-  if (GOOGLE_FONT_MAP[bengaliFont]) {
+  if (GOOGLE_FONT_MAP[bengaliFont] && !LOCAL_OFFLINE_FONT_FILES[bengaliFont]) {
     const cfg = GOOGLE_FONT_MAP[bengaliFont];
     requiredGoogleFonts.push(`family=${cfg.family}${cfg.weights}`);
   }
-  if (GOOGLE_FONT_MAP[englishFont]) {
+  if (GOOGLE_FONT_MAP[englishFont] && !LOCAL_OFFLINE_FONT_FILES[englishFont]) {
     const cfg = GOOGLE_FONT_MAP[englishFont];
     requiredGoogleFonts.push(`family=${cfg.family}${cfg.weights}`);
   }

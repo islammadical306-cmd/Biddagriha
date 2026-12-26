@@ -9,10 +9,6 @@ import { Toaster } from 'react-hot-toast';
 import { useAuthStore } from './store/useAuthStore';
 import { useAppStore } from './store/useAppStore';
 import { Role } from './types';
-import Login from './pages/Login';
-import OnboardingWizard from './pages/OnboardingWizard';
-import Dashboard from './pages/Dashboard';
-import Layout from './components/Layout';
 import { RouteLoadingFallback } from './components/common/RouteLoadingFallback';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { migrateZustandToDexie } from './db/database';
@@ -22,6 +18,11 @@ import { useUiPreferencesSync } from './hooks/useUiPreferencesSync';
 import { applyGlassThemeVariables } from './constants/glassTheme';
 import { VersionUpgradeWelcomeModal } from './components/ui/VersionUpgradeWelcomeModal';
 import { MotionConfig } from 'motion/react';
+
+const Login = lazyWithRetry(() => import('./pages/Login'));
+const OnboardingWizard = lazyWithRetry(() => import('./pages/OnboardingWizard'));
+const Dashboard = lazyWithRetry(() => import('./pages/Dashboard'));
+const Layout = lazyWithRetry(() => import('./components/Layout'));
 
 // Route-Level Lazy Loading for Secondary Pages (F-27)
 const Institution = lazyWithRetry(() => import('./pages/Institution'));
@@ -276,7 +277,9 @@ export default function App() {
     return (
       <MotionConfig reducedMotion="user">
         <ErrorBoundary>
-          <OnboardingWizard />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <OnboardingWizard />
+          </Suspense>
         </ErrorBoundary>
       </MotionConfig>
     );
@@ -286,7 +289,9 @@ export default function App() {
     return (
       <MotionConfig reducedMotion="user">
         <ErrorBoundary>
-          <Login />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <Login />
+          </Suspense>
         </ErrorBoundary>
       </MotionConfig>
     );
@@ -342,6 +347,7 @@ export default function App() {
       />
       <VersionUpgradeWelcomeModal />
       <Router>
+        <Suspense fallback={<RouteLoadingFallback />}>
         <Layout>
           <Suspense fallback={<RouteLoadingFallback />}>
             <Routes>
@@ -441,6 +447,7 @@ export default function App() {
             </Routes>
           </Suspense>
         </Layout>
+        </Suspense>
       </Router>
     </ErrorBoundary>
     </MotionConfig>

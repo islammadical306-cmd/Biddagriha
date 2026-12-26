@@ -78,7 +78,16 @@
     <!-- Core fonts bundled locally in public/fonts for 100% offline autonomy (F-19) -->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 12% 14%,rgba(255,213,186,0.7),transparent 42%),linear-gradient(135deg,#fff7f1 0%,#f7ece4 50%,#efe2d9 100%);font-family:system-ui,-apple-system,sans-serif;color:#1c1917;gap:12px;">
+        <img src="./biddagriha-logo.png" alt="বিদ্যাগৃহ" style="width:52px;height:52px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.08);" />
+        <div style="font-size:15px;font-weight:700;letter-spacing:-0.01em;">বিদ্যাগৃহ পোর্টাল লোড হচ্ছে...</div>
+        <div style="width:140px;height:4px;border-radius:999px;background:rgba(28,25,23,0.1);overflow:hidden;">
+          <div style="width:45%;height:100%;border-radius:999px;background:#e56b4e;animation:biddagriha-bar 1.1s ease-in-out infinite;"></div>
+        </div>
+        <style>@keyframes biddagriha-bar{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}</style>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
