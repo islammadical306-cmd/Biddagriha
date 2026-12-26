@@ -138,8 +138,10 @@ export function createSafeJsonStorage<S = any>(getStorage: () => StateStorage): 
     setItem: async (name: string, value: StorageValue<S>): Promise<void> => {
       try {
         const storage = getStorage();
-        // Immediate commit in headless/Vitest environments without IndexedDB
-        if (typeof indexedDB === 'undefined') {
+        const isTestEnv =
+          typeof process !== 'undefined' && Boolean(process.env?.VITEST || process.env?.NODE_ENV === 'test');
+        // Immediate commit in headless/Vitest environments (including fake-indexeddb)
+        if (typeof indexedDB === 'undefined' || isTestEnv) {
           await storage.setItem(name, JSON.stringify(value));
           return;
         }

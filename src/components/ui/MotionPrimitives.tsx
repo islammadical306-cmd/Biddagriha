@@ -18,8 +18,9 @@ interface PageTransitionProps {
 }
 
 /**
- * Liquid-glass frosted blur dissolve route transition (340ms)
- * respecting both OS reduced-motion and user's Reduce Motion toggle.
+ * Liquid-glass frosted blur dissolve route transition (280ms)
+ * using CSS keyframe animation without fill-forwards so no CSS transform/filter
+ * containing block traps position:fixed modals after transition.
  */
 export const PageTransition: React.FC<PageTransitionProps> = ({
   routeKey,
@@ -34,15 +35,9 @@ export const PageTransition: React.FC<PageTransitionProps> = ({
   }
 
   return (
-    <motion.div
-      key={routeKey}
-      initial={{ opacity: 0, scale: 0.985, filter: 'blur(14px)' }}
-      animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-      transition={{ duration: 0.34, ease: KESTREL_EASE }}
-      className={className}
-    >
+    <div key={routeKey} className={`${className} glass-page-enter`}>
       {children}
-    </motion.div>
+    </div>
   );
 };
 

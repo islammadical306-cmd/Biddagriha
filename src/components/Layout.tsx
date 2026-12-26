@@ -639,7 +639,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   return (
     <div
-      className={`flex h-dvh glass-ambient-backdrop font-sans text-[#1C1917] dark:text-slate-100 overflow-hidden relative transition-all duration-300 ${
+      className={`flex h-dvh glass-ambient-backdrop font-sans text-[#1C1917] dark:text-slate-100 overflow-hidden relative transition-all duration-300 print:h-auto print:overflow-visible print:block print:p-0 print:bg-none ${
         !isMobile && isFloatDock ? 'lg:p-3 lg:gap-3' : ''
       }`}
     >
@@ -656,7 +656,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <aside
         aria-label={isBn ? 'নেভিগেশন সাইডবার' : 'Navigation Sidebar'}
         className={`
-          fixed lg:static inset-y-0 left-0 z-50
+          fixed lg:static inset-y-0 left-0 z-50 lg:z-30
           glass-sidebar-shell text-white flex flex-col
           transition-[width,transform,border-radius] duration-200 ease-out print:hidden select-none pt-safe pb-safe
           ${
@@ -931,12 +931,16 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
       {/* Main Floating Frosted Glass Window Container */}
       <div
-        className={`flex-1 flex flex-col min-w-0 h-full overflow-hidden glass-window-shell transition-all duration-300 ${
+        className={`relative flex-1 flex flex-col min-w-0 h-full overflow-hidden glass-window-shell transition-all duration-300 print:h-auto print:overflow-visible print:block print:border-0 print:shadow-none print:bg-white ${
           !isMobile && isFloatDock ? 'lg:rounded-[26px]' : ''
         }`}
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] glass-window-backdrop print:hidden"
+        />
         {/* Minimal, Contextual Translucent Glass Top Bar */}
-        <header className="pt-safe bg-white/45 dark:bg-slate-900/55 backdrop-blur-md border-b border-white/55 dark:border-slate-800/80 z-20 shrink-0 print:hidden">
+        <header className="relative pt-safe bg-white/55 dark:bg-slate-900/65 backdrop-blur-md border-b border-white/55 dark:border-slate-800/80 z-20 shrink-0 print:hidden">
           <div className="h-14 flex items-center justify-between gap-1.5 sm:gap-3 px-2.5 sm:px-5">
             <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
               <button
@@ -1253,7 +1257,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         <InstitutionProfileConfirmBanner />
 
         {/* Maximum-Workspace Page Canvas */}
-        <main className="flex-1 overflow-x-hidden overflow-y-auto no-scrollbar overscroll-y-contain scroll-smooth px-3 py-3 sm:px-5 sm:py-5 lg:px-7 lg:py-5 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] lg:pb-6">
+        <main className="relative flex-1 overflow-x-hidden overflow-y-auto no-scrollbar overscroll-y-contain scroll-smooth px-3 py-3 sm:px-5 sm:py-5 lg:px-7 lg:py-5 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] lg:pb-6 print:overflow-visible print:p-0">
           <div className="max-w-[1440px] mx-auto w-full min-w-0">
             <PageTransition routeKey={topRouteKey}>{children}</PageTransition>
           </div>
