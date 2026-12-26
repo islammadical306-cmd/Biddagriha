@@ -499,42 +499,40 @@ export const InternalExamActivities: React.FC<InternalExamActivitiesProps> = ({
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-2 overflow-hidden print:block print:h-auto print:overflow-visible">
       {activeActivity !== 'none' && (
-        <div className="shrink-0 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-2xs flex items-center justify-between gap-2 print:hidden">
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-            <button
-              type="button"
-              onClick={() => setActiveActivity('none')}
-              className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors shrink-0 cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{isBn ? 'কার্যক্রম গ্রিড' : 'Back to Grid'}</span>
-            </button>
+        <div className="shrink-0 bg-white px-3 py-2 rounded-xl border border-slate-200 shadow-2xs flex flex-wrap items-center gap-1.5 print:hidden">
+          <button
+            type="button"
+            onClick={() => setActiveActivity('none')}
+            className="inline-flex items-center gap-1 text-[11.5px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors shrink-0 cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>{isBn ? 'কার্যক্রম গ্রিড' : 'Back to Grid'}</span>
+          </button>
 
-            <div className="h-4 w-px bg-slate-200 shrink-0" />
+          <div className="h-4 w-px bg-slate-200 shrink-0 hidden sm:block" />
 
-            <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-              {activities.map((act) => {
-                const Icon = act.icon;
-                const isSelected = activeActivity === act.id;
-                return (
-                  <button
-                    key={act.id}
-                    type="button"
-                    onClick={() => setActiveActivity(act.id)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-indigo-600 text-white shadow-2xs'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5 shrink-0" />
-                    <span className="opacity-75 font-mono text-[10px]">{fmt(String(act.serial).padStart(2, '0'))}.</span>
-                    <span>{isBn ? act.nameBn : act.nameEn}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          {activities.map((act) => {
+            const Icon = act.icon;
+            const isSelected = activeActivity === act.id;
+            return (
+              <button
+                key={act.id}
+                type="button"
+                onClick={() => setActiveActivity(act.id)}
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11.5px] font-bold whitespace-nowrap transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-indigo-600 text-white shadow-2xs'
+                    : 'text-slate-600 bg-slate-50/80 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/70'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span className="opacity-80 font-mono text-[10px]">
+                  {fmt(String(act.serial).padStart(2, '0'))}.
+                </span>
+                <span>{isBn ? act.nameBn : act.nameEn}</span>
+              </button>
+            );
+          })}
         </div>
       )}
 
